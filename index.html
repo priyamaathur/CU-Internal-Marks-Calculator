@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CU Internal Marks Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">📊</span>
+      <span class="logo-text">CU Internal Marks Calculator</span>
+    </div>
+    <p class="tagline">Calculate your internal marks with ease</p>
+  </header>
+
+  <!-- MODE SELECTOR -->
+  <section class="mode-section">
+    <h2 class="section-title">Select Subject Type</h2>
+    <div class="mode-cards">
+      <button class="mode-card active" data-mode="theory" onclick="selectMode('theory')">
+        <span class="mode-icon">📖</span>
+        <span class="mode-label">Theory</span>
+        <span class="mode-sub">Out of 40</span>
+      </button>
+      <button class="mode-card" data-mode="hybrid" onclick="selectMode('hybrid')">
+        <span class="mode-icon">🔬</span>
+        <span class="mode-label">Hybrid</span>
+        <span class="mode-sub">Out of 70</span>
+      </button>
+      <button class="mode-card" data-mode="practical" onclick="selectMode('practical')">
+        <span class="mode-icon">⚗️</span>
+        <span class="mode-label">Practical</span>
+        <span class="mode-sub">Out of 60</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section">
+    <div class="form-card">
+      <div class="form-header">
+        <span class="form-mode-badge" id="formModeBadge">Theory Mode</span>
+        <h3 class="form-title" id="formTitle">Enter Your Marks</h3>
+      </div>
+
+      <!-- THEORY FORM -->
+      <div id="theoryForm" class="marks-form active-form">
+        <div class="input-group">
+          <label>MST 1 <span class="max-tag">/ 20</span></label>
+          <input type="number" id="t_mst1" min="0" max="20" placeholder="Enter marks (0–20)" />
+          <span class="weight-info">Weightage: 10 marks (÷2)</span>
+        </div>
+        <div class="input-group">
+          <label>MST 2 <span class="max-tag">/ 20</span></label>
+          <input type="number" id="t_mst2" min="0" max="20" placeholder="Enter marks (0–20)" />
+          <span class="weight-info">Weightage: 10 marks (÷2)</span>
+        </div>
+        <div class="input-group">
+          <label>Assignment <span class="max-tag">/ 10</span></label>
+          <input type="number" id="t_assign" min="0" max="10" placeholder="Enter marks (0–10)" />
+          <span class="weight-info">Weightage: 10 marks (full)</span>
+        </div>
+        <div class="input-group">
+          <label>Surprise Test <span class="max-tag">/ 12</span></label>
+          <input type="number" id="t_surprise" min="0" max="12" placeholder="Enter marks (0–12)" />
+          <span class="weight-info">Weightage: 4 marks (÷3)</span>
+        </div>
+        <div class="input-group">
+          <label>Quiz <span class="max-tag">/ 4</span></label>
+          <input type="number" id="t_quiz" min="0" max="4" placeholder="Enter marks (0–4)" />
+          <span class="weight-info">Weightage: 4 marks (full)</span>
+        </div>
+        <div class="input-group">
+          <label>Attendance <span class="max-tag">/ 2</span></label>
+          <input type="number" id="t_attend" min="0" max="2" placeholder="Enter marks (0–2)" />
+          <span class="weight-info">Weightage: 2 marks (full)</span>
+        </div>
+      </div>
+
+      <!-- HYBRID FORM -->
+      <div id="hybridForm" class="marks-form">
+        <div class="input-group">
+          <label>MST 1 <span class="max-tag">/ 20</span></label>
+          <input type="number" id="h_mst1" min="0" max="20" placeholder="Enter marks (0–20)" />
+          <span class="weight-info">Weightage: 5 marks (÷4)</span>
+        </div>
+        <div class="input-group">
+          <label>MST 2 <span class="max-tag">/ 20</span></label>
+          <input type="number" id="h_mst2" min="0" max="20" placeholder="Enter marks (0–20)" />
+          <span class="weight-info">Weightage: 5 marks (÷4)</span>
+        </div>
+        <div class="worksheets-section">
+          <label class="ws-label">Practical Worksheets <span class="max-tag">10 × 30 marks = 300 total → 20 marks</span></label>
+          <div class="worksheet-grid" id="hybridWorksheets"></div>
+        </div>
+        <div class="input-group">
+          <label>Assignment <span class="max-tag">/ 10</span></label>
+          <input type="number" id="h_assign" min="0" max="10" placeholder="Enter marks (0–10)" />
+          <span class="weight-info">Weightage: 5 marks (÷2)</span>
+        </div>
+        <div class="input-group">
+          <label>Surprise Test <span class="max-tag">/ 12</span></label>
+          <input type="number" id="h_surprise" min="0" max="12" placeholder="Enter marks (0–12)" />
+          <span class="weight-info">Weightage: 4 marks (÷3)</span>
+        </div>
+        <div class="input-group">
+          <label>Quiz <span class="max-tag">/ 4</span></label>
+          <input type="number" id="h_quiz" min="0" max="4" placeholder="Enter marks (0–4)" />
+          <span class="weight-info">Weightage: 4 marks (full)</span>
+        </div>
+        <div class="input-group">
+          <label>Practical MST <span class="max-tag">/ 10</span></label>
+          <input type="number" id="h_pmst" min="0" max="10" placeholder="Enter marks (0–10)" />
+          <span class="weight-info">Weightage: 5 marks (÷2)</span>
+        </div>
+        <div class="input-group">
+          <label>Attendance <span class="max-tag">/ 2</span></label>
+          <input type="number" id="h_attend" min="0" max="2" placeholder="Enter marks (0–2)" />
+          <span class="weight-info">Weightage: 2 marks (full)</span>
+        </div>
+        <div class="input-group">
+          <label>End Semester Practical <span class="max-tag">/ 40</span></label>
+          <input type="number" id="h_endsem" min="0" max="40" placeholder="Enter marks (0–40)" />
+          <span class="weight-info">Weightage: 20 marks (÷2)</span>
+        </div>
+      </div>
+
+      <!-- PRACTICAL FORM -->
+      <div id="practicalForm" class="marks-form">
+        <div class="worksheets-section">
+          <label class="ws-label">Experiments <span class="max-tag">10 × 30 marks = 300 total → 45 marks</span></label>
+          <div class="worksheet-grid" id="practicalExperiments"></div>
+        </div>
+        <div class="input-group">
+          <label>Practical MST <span class="max-tag">/ 15</span></label>
+          <input type="number" id="p_pmst" min="0" max="15" placeholder="Enter marks (0–15)" />
+          <span class="weight-info">Weightage: 15 marks (×1.0)</span>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <button class="calc-btn" onclick="calculate()">
+        <span class="btn-text">Calculate Marks</span>
+        <span class="btn-icon">⚡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- RESULT SECTION -->
+  <section class="result-section" id="resultSection">
+    <div class="result-card">
+
+      <div class="reaction-wrapper">
+        <div class="reaction-emoji" id="reactionEmoji"></div>
+        <p class="reaction-text" id="reactionText"></p>
+      </div>
+
+      <div class="score-display">
+        <div class="score-obtained" id="scoreObtained">0</div>
+        <div class="score-divider">/</div>
+        <div class="score-total" id="scoreTotal">40</div>
+      </div>
+      <p class="score-label">Internal Marks</p>
+
+      <div class="percent-ring-wrapper">
+        <svg class="percent-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#e0e7ff" stroke-width="10"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+            id="ringCircle" transform="rotate(-90 60 60)"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-percent" id="ringPercent">0%</div>
+      </div>
+
+      <div class="graph-section">
+        <h4 class="graph-title">Component-wise Breakdown</h4>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+
+      <div class="breakdown-table" id="breakdownTable"></div>
+
+      <button class="reset-btn" onclick="resetForm()">🔄 Calculate Again</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    Made with ❤️ <span style="display:inline-block;width:6px;height:6px;background:#1e1b4b;border-radius:50%;margin:0 4px;vertical-align:middle;"></span> 2026</p>
+  </footer>
+
+
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
