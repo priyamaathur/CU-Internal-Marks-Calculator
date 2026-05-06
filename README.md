@@ -23,4 +23,5 @@ Just open `index.html` in any browser. No setup needed!
 
 1. Push all files to a GitHub repo
 2. Go to **Settings → Pages → main branch / root**
-3. Your site goes live at `https://github.com/priyamaathur/CU-Internal-Marks-Calculator.git`
+3. Github Repo Link: `https://github.com/priyamaathur/CU-Internal-Marks-Calculator.git`
+4. Live Demo: `https://cu-internal-maarks-calculator.vercel.app/`
