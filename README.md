@@ -23,4 +23,4 @@ Just open `index.html` in any browser. No setup needed!
 
 1. Push all files to a GitHub repo
 2. Go to **Settings → Pages → main branch / root**
-3. Your site goes live at `https://yourusername.github.io/repo-name`
+3. Your site goes live at `https://github.com/priyamaathur/CU-Internal-Marks-Calculator.git`
